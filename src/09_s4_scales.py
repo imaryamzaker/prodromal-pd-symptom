@@ -3,7 +3,6 @@
 S4 = S3 + SCOPA-AUT, Epworth and UPSIT (this year) + SCOPA-AUT and Epworth (last year),
 tested against S3. Added after the S1-S3 results were known. S1-S3 do not change:
 the rows, folds and S3 predictions are read from outputs/predictions_symptoms.csv.
-See docs/CLAUDE_CODE_EXTRA_ANALYSIS.md.
 
 Run from the project folder:
     python src/09_s4_scales.py --coverage     (scores only, no models)
