@@ -1,0 +1,7 @@
+# PPMI participant data must never be pushed to GitHub
+data/raw/*
+data/processed/*
+outputs/*
+!**/.gitkeep
+.venv/
+__pycache__/
