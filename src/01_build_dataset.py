@@ -1,6 +1,6 @@
 """Step 1: turn the raw PPMI files into one clean table.
 
-Each row is one person at one yearly visit (baseline, year 1, 2, 3).
+Each row is one person at one yearly visit (baseline, year 1, 2, 3, 4).
 Run from the project folder:  python src/01_build_dataset.py
 """
 import argparse
@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-WAVES = {"BL": 0, "V04": 1, "V06": 2, "V08": 3}
+WAVES = {"BL": 0, "V04": 1, "V06": 2, "V08": 3, "V10": 4}
 NODES = ["gds", "stai_trait", "updrs2", "updrs3", "moca",
          "sleep", "fatigue", "pain", "constipation"]
 NOT_ENROLLED = ["Screen Failed", "Excluded", "Screened", "Pending",
@@ -51,9 +51,11 @@ def month(series):
 
 
 def one_per_visit(df, cols):
-    return (df.dropna(subset=cols)
+    """One row per person and visit, with the month the score was taken."""
+    when = f"date_{cols[0]}"
+    return (df.dropna(subset=cols).assign(**{when: month(df["INFODT"])})
               .sort_values(["PATNO", "EVENT_ID"], kind="stable")
-              .drop_duplicates(["PATNO", "EVENT_ID"])[["PATNO", "EVENT_ID", *cols]])
+              .drop_duplicates(["PATNO", "EVENT_ID"])[["PATNO", "EVENT_ID", *cols, when]])
 
 
 def build(folder):
@@ -152,7 +154,8 @@ def build(folder):
 
     cols = ["PATNO", "wave", "date", *NODES, "stai_state", "age", "male", "educ_years",
             "grp_rbd", "grp_smell", "grp_gene", "antidepressant", "anxiety_med",
-            "clonazepam", "after_pd", "pd_date", "ENROLL_DATE"]
+            "clonazepam", "after_pd", "pd_date", "ENROLL_DATE",
+            *[c for c in df if c.startswith("date_")]]    # when each score was taken
     df = df[cols].sort_values(["PATNO", "wave"]).reset_index(drop=True)
     assert not df.duplicated(["PATNO", "wave"]).any(), "a person has two rows for one visit"
     return df
@@ -176,7 +179,7 @@ def main():
     size = main_set.groupby("PATNO").size()
     print("People with at least 2 / 3 / 4 complete visits:",
           *(int((size >= k).sum()) for k in (2, 3, 4)))
-    print("Expected with the 28 Dec 2026 download: 2123 1448 636")
+    print("Expected with the 28 Dec 2026 download: 2129 1476 812")
     print("Visits:", len(main_set))
     print("Missing covariates:", main_set[["age", "male", "educ_years"]].isna().sum().to_dict())
 

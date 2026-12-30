@@ -21,7 +21,7 @@ from scipy.optimize import minimize
 from scipy.stats import norm
 
 ROOT = Path(__file__).resolve().parents[1]
-T = 4                       # visits
+T = 5                       # visits
 STABLE = 0.75               # share of variance that is stable between people
 AUTO = 0.15                 # carry-over from one year to the next (assumed)
 R_STABLE, R_SAME = 0.4, 0.1  # assumed mood-movement correlations
