@@ -1,6 +1,5 @@
 # Multimodal Markers and Forecasting of Mood in Prodromal Parkinson's Disease
 
-Course term project by Maryam Zaker, Department of Computer Engineering, Kadir Has University, Istanbul.
 
 ## About
 
