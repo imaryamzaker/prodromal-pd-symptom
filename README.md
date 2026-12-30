@@ -33,6 +33,8 @@ Depression and anxiety can appear years before Parkinson's disease is diagnosed.
 | `src/04_compare_sets.py` | Runs the four planned comparisons |
 | `src/05_late_enrolment.py` | Tests the models on the people who enrolled last |
 | `src/08_mri_icv.py` | Checks the MRI results with head size as a covariate |
+| `src/09_s4_scales.py` | Tests the exploratory autonomic, sleepiness and smell scales |
+| `src/10_study1_all_tests.py` | Lists every gait and home-activity result from Study 1 |
 
 ## Data
 
